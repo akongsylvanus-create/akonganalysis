@@ -1,5 +1,5 @@
-# [E-Commerce Sales Performance Analysis]
-> *I analyzed 25,029 e-commerce orders to find which products, regions, and customer segments drive profit, and built Excel, SQL, and Power BI dashboards to help the business focus on profitable products and fix loss-making ones.*
+# E-Commerce Sales Performance Analysis
+ I analyzed 51,271 e-commerce transactions across 25,029 orders to find which products, markets, regions, and customer segments drive sales and profit, using Excel, SQL, and Power BI.
 
 ---
 
