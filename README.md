@@ -1,19 +1,15 @@
-# [Project Title]
-> *One sentence. What did you analyze, build, or solve - and why does it matter?*
+# [E-Commerce Sales Performance Analysis]
+> *I analyzed 25,029 e-commerce orders to find which products, regions, and customer segments drive profit, and built Excel, SQL, and Power BI dashboards to help the business focus on profitable products and fix loss-making ones.*
 
 ---
 
 ## ⚙️ Project Type Flags
-> *Check what applies. This helps reviewers and collaborators understand the nature of the work at a glance. Delete this block before publishing.*
-
-- [ ] Exploratory Data Analysis (EDA)
-- [ ] SQL Analysis / Querying
-- [ ] Dashboard / Data Visualization
-- [ ] Data Pipeline / ETL
-- [ ] Predictive Modelling / Machine Learning
-- [ ] Data Cleaning / Wrangling
-- [ ] End-to-End (multiple of the above)
-- [ ] Other: ___________
+- [X] Exploratory Data Analysis (EDA)
+- [X] SQL Analysis / Querying
+- [X] Dashboard / Data Visualization
+- [X] Data Cleaning / Wrangling
+- [X] End-to-End (multiple of the above)
+- [X] Other: ___________
 
 ---
 
@@ -37,57 +33,43 @@
 
 ## 1. Project Overview
 
-<!--
-  Write 3–5 sentences in plain language.
-  Cover: context → problem → approach → outcome.
-  Read it out loud. If it sounds like a form - rewrite it.
+This project examines historical e-commerce transactions to understand revenue, profitability, customer segments, product performance, markets, regions, shipping preferences, and monthly sales patterns.
 
-  WHAT GOOD LOOKS LIKE:
-  "A mid-size retail business was seeing inconsistent revenue across
-  its regional stores but couldn't identify the root cause. This project
-  explored 18 months of transaction data across five regions to determine
-  whether underperformance was driven by sales volume, pricing, or return
-  rates. The analysis revealed that one region's gap was almost entirely
-  explained by an unusually high return rate on a single product category -
-  a finding invisible in the company's top-level reporting."
+| Total Sales | Total Profit | Distinct Orders | Average Discount |
+| --- | --- | --- | --- |
+| $12.64M | $1.47M | 25,029 | 14.29% |
 
-  WHAT TO AVOID:
-  "This project analyzes sales data to find trends and insights."
-  (Too vague. Could describe 10,000 projects. Describes none of them.)
--->
+The cleaned dataset contains 51,271 transaction rows across 22 fields, representing 25,029 distinct Order IDs. Total sales are $12,635,222.00, total recorded profit is $1,467,497.62, and the average discount is 14.29%.
 
-**Context:** [The business, research, or personal situation that motivated this project.]
+The analysis indicates that APAC is the largest market by sales; Central is the largest region in the supplied regional grouping; Consumer is the largest customer segment; Technology contributes the highest category profit; and December is the strongest sales month.
 
-**Problem Statement:** [The specific question or challenge you were addressing.]
 
-**Approach:** [In 1–2 sentences - how did you tackle it?]
 
-**Outcome:** [What did you produce or discover?]
+**Context:** An e-commerce business with 25,029 orders across multiple markets, regions, and customer segments, but no clear view of what was driving profit or losses.
+
+**Problem Statement:** Which products, regions, segments, and markets drive sales and profit, and which ones are losing money?.
+
+**Approach:** Cleaned the data in Excel and Power Query, analyzed it with SQL queries, and built a 3-page interactive dashboard in Power BI.
+
+**Outcome:** Found that APAC is the top market, Technology is the most profitable category, Consumer is the top segment, and December is the peak month — with total sales of $12.64M and profit of $1.47M
 
 ---
 
 ## 2. Objectives
 
-<!--
-  Write objectives that are specific enough to succeed or fail.
-  Use action-oriented verbs: Identify, Determine, Quantify, Build, Evaluate.
+The business needs a clearer view of sales performance and the factors influencing revenue and profitability.
 
-  WHAT GOOD LOOKS LIKE:
-  ✅ "Determine whether customer churn rate correlates with support ticket volume."
-  ✅ "Identify the top three revenue-driving product categories across all regions."
-  ✅ "Build a reproducible pipeline that ingests and cleans daily sales exports."
+- Identify the top products and categories driving sales and profit
+- Determine which products, categories, and regions are loss-making
+- Quantify total sales, total profit, and average discount by market, region, and segment
+- Evaluate monthly sales trends and identify peak and low periods
+- Build an interactive Power BI dashboard to present sales, profit, and customer insights.
 
-  WHAT TO AVOID:
-  ❌ "Explore the data."
-  ❌ "Gain insights."
-  ❌ "Understand trends."
-  (These can't fail - which means they can't succeed either.)
--->
 
-- **Primary Objective:** [The main thing you set out to do]
-- **Secondary Objective 1:** [Supporting goal]
-- **Secondary Objective 2:** [Supporting goal]
-- **Secondary Objective 3:** [Remove if not applicable]
+- **Primary Objective:** Understand what drives sales and profit across products, regions, markets, and customer segments, and identify where the business is losing money.
+- **Secondary Objective 1:** Identify the top-selling, most profitable, and loss-making products and categories.
+- **Secondary Objective 2:**  Analyze sales by market, region, segment, and month to find trends, peak periods, and underperforming areas.
+- **Secondary Objective 3:** Build an interactive Power BI dashboard that clearly presents sales, profit, and customer insights for decision-making.
 
 > 💡 *Every analysis decision in this project traces back to one of these objectives.*
 
@@ -97,162 +79,84 @@
 
 ### Scope
 
-<!--
-  WHAT GOOD LOOKS LIKE:
-  In Scope: "Transaction-level data for Regions A–E, Jan 2023–Jun 2024.
-             Analysis covers revenue, return rates, and product category performance."
-  Out of Scope: "Customer demographics and marketing spend data were excluded -
-                 demographic data was incomplete for two regions, and marketing
-                 data sits in a separate system outside this engagement."
-
-  WHAT TO AVOID:
-  ❌ Leaving Out of Scope blank. This is the section that protects your credibility.
-     If you don't define the fence, reviewers assume you missed things.
--->
-
 | Dimension | Details |
 |-----------|---------|
-| **In Scope** | [What is included - data sources, time periods, segments] |
-| **Out of Scope** | [What you explicitly excluded - and a brief reason why] |
-| **Time Period** | [Date range of the data or the project itself] |
-| **Granularity** | [Unit of analysis - row-level, daily aggregates, per-user, etc.] |
+| **In Scope** |Transaction-level e-commerce sales data: 51,271 rows, 25,029 distinct orders, across 22 fields|
+| **Out of Scope** |Forecasting, predictive modelling, marketing spend, customer demographics, and inventory data were not included|
+| **Time Period** |2011 to 2014|
+| **Granularity** |Transaction / line-item level, aggregated to order, product, customer, region, market, segment, and month level |
 
 ### Tools & Technologies
 
-<!--
-  List only what you actually used on this project.
-  This is not your skills section - it's the project's technical context.
--->
-
 | Category | Tool(s) Used |
 |----------|-------------|
-| Data Storage | [e.g., PostgreSQL, CSV files, BigQuery, S3] |
-| Data Processing | [e.g., Python, R, SQL, Excel, dbt] |
-| Analysis | [e.g., pandas, dplyr, custom SQL queries] |
-| Visualization | [e.g., Matplotlib, Tableau, Power BI, Looker] |
-| Version Control | [e.g., Git / GitHub] |
-| Documentation | [e.g., Markdown, Notion] |
-| Other | [Any additional tools] |
+| Data Storage |Excel workbook (.xlsx) / CSV, MySQL database dump |
+| Data Processing |Microsoft Excel, Power Query |
+| Analysis |SQL (MySQL), Excel PivotTables|
+| Visualization |Excel charts, Power BI template (.pbit) |
+| Version Control |Git / GitHub|
+| Documentation |Documentation | Markdown (README.md)|
 
 ---
 
 ## 4. Repository Structure
 
 ```
-[project-root]/
+ecommerce-sales-performance-analysis/
+│
+├── README.md
 │
 ├── data/
-│   ├── raw/                  # Original, unmodified source data - never edited
-│   ├── processed/            # Cleaned and transformed data
-│   └── external/             # Reference data, lookup tables, third-party files
+│   ├── raw/                  # Original, unmodified source data
+│   └── processed/            # Cleaned dataset - 51,271 rows, 25,029 orders
 │
-├── notebooks/                # Jupyter, R Markdown, or Colab notebooks
+├── excel/
+│   ├── cleaned_workbook.xlsx # Cleaned workbook + PivotTables
+│   └── charts/               # Excel charts used in the report
 │
-├── scripts/                  # Reusable .py, .R, or .sh processing files
+├── sql/
+│   └── database_dump.sql     # MySQL dump - table structure + records
 │
-├── queries/                  # SQL files (retain this folder for SQL-heavy projects)
-│   ├── exploratory/          # Ad-hoc or investigative queries
-│   ├── transformations/      # Cleaning and reshaping logic
-│   └── final/                # Production-ready or presentation queries
+├── powerbi/
+│   └── dashboard_template.pbit # Power BI template (not a completed report)
 │
-├── reports/                  # Final outputs: PDFs, slide decks, Word docs
-│
-├── visuals/                  # Exported charts, dashboard screenshots, ERD diagrams
-│
-├── docs/                     # Data dictionaries, schema notes, reference material
-│
-├── project_metadata.yml      # Machine-readable metadata (optional)
-└── README.md                 # You are here
+└── docs/
+    └── project_documentation.pdf # Full portfolio document
+
 ```
-
-> ⚠️ *Delete folders you didn't use. An empty folder is worse than no folder.*
-> SQL-heavy projects: keep `queries/`. Analysis-only projects: keep `notebooks/`. Both? Keep both.
-
----
-
 ## 5. Data Workflow
 
-<!--
-  Show how data moved through your project - from source to output.
-  Every transformation decision should be traceable here.
-
-  WHAT GOOD LOOKS LIKE:
-  1. Source: "Monthly CSV exports pulled from the internal POS system.
-              Five files, one per region, covering Jan 2023–Jun 2024."
-  2. Ingestion: "Loaded into Python using pandas. Files concatenated into
-                 a single dataframe (approx. 340,000 rows)."
-  3. Cleaning: "Removed 1.2% of rows with null transaction IDs.
-                Standardised date formats across regional files.
-                Resolved product category naming inconsistencies (3 variants → 1)."
-  4. Transformation: "Created a returns_rate field at product-category level.
-                      Aggregated to weekly and regional grain for trend analysis."
-  5. Analysis: "Descriptive statistics, regional comparison, return rate
-                segmentation by product category."
-  6. Output: "Summary report (PDF), annotated notebook, processed CSV."
-
-  WHAT TO AVOID:
-  ❌ "Data was cleaned and analysed." (No chain. No decisions. No trust.)
--->
-
-```
-[Data Source(s)]
-      ↓
-[Ingestion / Collection Method]
-      ↓
-[Cleaning & Transformation]
-      ↓
-[Analysis / Modelling / Querying]
-      ↓
-[Output / Visualisation / Reporting]
-```
-
-1. **Source:** [Where did the data come from? Format, size, access method.]
-2. **Ingestion:** [How was it brought in?]
-3. **Cleaning:** [What issues did you find and fix?]
-4. **Transformation:** [What new fields, aggregations, or structures did you create?]
-5. **Analysis:** [What methods - statistical, visual, query-based, model-based?]
-6. **Output:** [What form do the results take?]
+1. **Source:**  Cleaned e-commerce transaction dataset — 51,271 rows, 22 fields, 2011 to 2014.
+2. **Ingestion:**  Loaded into Microsoft Excel and Power Query for inspection and transformation. Data also stored in MySQL via the database dump.
+3. **Cleaning:** Removed 54 exact duplicate occurrences from the original 51,325 records, leaving 51,271 records. Standardized column names and corrected data types for Order Date, Sales, and Profit. Retained 79 blank Customer Name values and 14 blank Profit values without guessing — they were not filled in.
+4. **Transformation:** Added Order Month and Year fields for trend analysis. Kept the dataset at transaction / line-item level, and used distinct Order ID counts for order-volume reporting.
+5. **Analysis:**  Built Excel PivotTables and charts for sales by market, region, segment, category, and month. Used SQL for querying and aggregating sales, profit, and customer performance.
+6. **Output:** Excel charts, Power BI template (.pbit), project portfolio document, and this README.
 
 ---
 
 ## 6. Data Model & Schema
 
-<!--
-  Define your fields so that someone reading your analysis can follow along
-  without digging through your code.
-
-  WHAT GOOD LOOKS LIKE (one row example):
-  | transaction_id | string | Unique identifier per sales transaction | TXN-00482 |
-  | return_flag    | boolean | Whether the transaction included a return | TRUE |
-  | region_code    | string | Two-letter identifier for store region | "NE" |
-
-  WHAT TO AVOID:
-  ❌ Skipping this section because "the field names are self-explanatory."
-     They're not. Not to a reviewer. Not to you in six months.
-
-  📌 FOR SQL PROJECTS: If you have multiple tables, create one block per table.
-     Describe join keys and relationships here. Your ERD (Section 7) will
-     visualise what this section describes in text.
-
-  📌 FOR NON-SQL PROJECTS: Describe the shape of your dataset informally
-     if a formal schema doesn't apply. Even one paragraph is more helpful than nothing.
--->
-
-### Dataset / Table: `[name]`
+  ### Dataset / Table: cleaned_ecommerce_sales
 
 | Field Name | Data Type | Description | Example Value |
-|------------|-----------|-------------|---------------|
-| `[field_1]` | [string / int / date / float / boolean] | [What this field represents] | [Non-sensitive example] |
-| `[field_2]` | [string / int / date / float / boolean] | [What this field represents] | [Non-sensitive example] |
-| `[field_3]` | [string / int / date / float / boolean] | [What this field represents] | [Non-sensitive example] |
+| --- | --- | --- | --- |
+| Order ID | Text | Unique identifier per order | CA-2011-100006 |
+| Order Date | Date | Date the order was placed | 2011-01-03 |
+| Customer Name | Text | Customer name | Tamara Chand |
+| Market | Text | Market grouping | APAC |
+| Region | Text | Region grouping | Central |
+| Category | Text | Product category | Technology |
+| Product Name | Text | Full product name | Canon imageCLASS Printer |
+| Sales | Currency | Sales value as provided | 1299.99 |
+| Profit | Currency | Profit as provided | 250.50 |
+| Discount | Number | Discount rate applied | 0.15 |
 
-> **Row count (approx.):** [X rows]
-> **Date range:** [Start] – [End]
-> **Key join / relationship:** [e.g., `orders.customer_id` → `customers.id`]
 
-*Add additional table blocks as needed for multi-table projects.*
+### Row count (approx.): 51,271 rows
+### Date range: 2011 - 2014
+### Key join / relationship: No joins — single transaction table. Group by Order ID, Product, Customer, Market, Region, Segment, and Month.
 
----
 
 ## 7. ERD - Entity Relationship Diagram
 ### *(Primarily for SQL Projects - remove this section if not applicable)*
