@@ -197,7 +197,8 @@ Table sales {
 ---
 
 ### Option C - Mermaid Diagram *(renders on GitHub)*
-````mermaid
+````
+mermaid
 erDiagram
     SALES {
         varchar order_id
@@ -219,7 +220,7 @@ erDiagram
         decimal shipping_cost
         int year
     }
-
+```
 
 ## 8. Analysis & Metrics
 
