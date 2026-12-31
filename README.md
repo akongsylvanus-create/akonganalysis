@@ -159,55 +159,37 @@ ecommerce-sales-performance-analysis/
 
 
 ## 7. ERD - Entity Relationship Diagram
-### *(Primarily for SQL Projects - remove this section if not applicable)*
-
-<!--
-  An ERD shows how your tables connect to each other visually.
-  It is the fastest way for a reviewer to understand the data structure
-  of a SQL project without reading every query.
-
-  HOW TO INCLUDE YOUR ERD:
-  Option A - Image embed (most common):
-    Export your ERD from dbdiagram.io, DBeaver, Lucidchart, or similar.
-    Save to /visuals/erd.png and reference it below.
-
-  Option B - dbdiagram.io code block (version-controllable):
-    Paste your schema definition code directly in the fenced block below.
-    Anyone can paste it into dbdiagram.io to regenerate the visual.
-
-  Option C - Mermaid diagram (renders natively in GitHub):
-    Use the mermaid code block syntax below.
-    GitHub will render this as a diagram automatically.
-
-  PICK ONE. Don't use all three. Delete the options you don't use.
--->
 
 ### Option A - Embedded Image
-![ERD Diagram](visuals/erd.png)
-*[Brief caption: e.g., "Three-table schema - orders, customers, and products joined on shared IDs."]*
+![ERD Diagram](erd.png)
+ "Three-table schema - orders, customers, and products joined on shared IDs."
 
 ---
 
 ### Option B - dbdiagram.io Schema Definition
 ```
-Table orders {
-  order_id    int     [pk]
-  customer_id int     [ref: > customers.customer_id]
-  product_id  int     [ref: > products.product_id]
-  order_date  date
-  amount      float
-}
-
-Table customers {
-  customer_id int  [pk]
-  region_code string
-  signup_date date
-}
-
-Table products {
-  product_id   int    [pk]
-  category     string
-  unit_price   float
+Table sales {
+  order_id varchar
+  order_date date
+  ship_date date
+  ship_mode varchar
+  customer_name varchar
+  segment varchar
+  state varchar
+  country varchar
+  market varchar
+  region varchar
+  product_id varchar
+  category varchar
+  sub_category varchar
+  product_name varchar
+  sales decimal
+  quantity int
+  discount decimal
+  profit decimal
+  shipping_cost decimal
+  order_priority varchar
+  year int
 }
 ```
 *Paste this into [dbdiagram.io](https://dbdiagram.io) to view the visual.*
@@ -215,220 +197,198 @@ Table products {
 ---
 
 ### Option C - Mermaid Diagram *(renders on GitHub)*
-```mermaid
+````mermaid
 erDiagram
-    ORDERS {
-        int order_id PK
-        int customer_id FK
-        int product_id FK
+    SALES {
+        varchar order_id
         date order_date
-        float amount
+        date ship_date
+        varchar ship_mode
+        varchar customer_name
+        varchar segment
+        varchar market
+        varchar region
+        varchar product_id
+        varchar category
+        varchar sub_category
+        varchar product_name
+        decimal sales
+        int quantity
+        decimal discount
+        decimal profit
+        decimal shipping_cost
+        int year
     }
-    CUSTOMERS {
-        int customer_id PK
-        string region_code
-        date signup_date
-    }
-    PRODUCTS {
-        int product_id PK
-        string category
-        float unit_price
-    }
-    ORDERS ||--o{ CUSTOMERS : "placed by"
-    ORDERS ||--o{ PRODUCTS : "contains"
 ```
 
----
-
-**Table Relationships Summary:**
-
-| Relationship | Join Key | Type |
-|-------------|----------|------|
-| `orders` → `customers` | `customer_id` | Many-to-One |
-| `orders` → `products` | `product_id` | Many-to-One |
-| [Add rows as needed] | | |
-
----
 
 ## 8. Analysis & Metrics
 
 <!--
-  Explain what you measured and how - before you share what you found.
+ I measured performance at order-line level, then aggregated by region, market, segment, category, sub-category, product, customer, and month.
 
-  WHAT GOOD LOOKS LIKE:
-  Metric: "Customer Return Rate"
-  Definition: "Number of transactions flagged as returns divided by total
-               transactions, calculated at product-category and regional grain."
-  Why It Matters: "Return rate - not sales volume - was hypothesised to
-                  explain regional revenue gaps. This metric tests that hypothesis."
+### Metric: Total Sales
+Definition: SUM(sales) across all 51,271 cleaned records. Result: $12,635,222.00
+Why It Matters: Shows overall revenue scale before costs.
 
-  WHAT TO AVOID:
-  ❌ Defining a metric only in code: SUM(returns) / COUNT(transaction_id)
-     That's an implementation. Write the plain-language definition here.
-     Both belong in your project - the definition in the README,
-     the implementation in the code.
--->
+### Metric: Total Profit
+Definition: SUM(profit) across all records. Result: $1,467,497.61
+Why It Matters: Shows what the business actually earned. High sales with low profit signals discount or shipping problems.
+
+### Metric: Profit Margin
+Definition: Total Profit / Total Sales. Result: ~11.6%
+Why It Matters: Allows fair comparison between categories. Technology and Furniture can have similar sales but very different margins.
+
+### Metric: Average Discount
+Definition: AVG(discount). Result: 14%
+Why It Matters: Tests whether discounting is driving profit loss, especially in Furniture (Tables and Bookcases).
+
+### Metric: Total Orders
+Definition: COUNT(DISTINCT order_id). Result: ~25K unique orders from 51,271 line items.
+Why It Matters: One order can contain multiple products, so counting rows would overstate orders.
+
+### Metric: Negative Profit Orders
+Definition: Records where profit < 0, grouped by product and sub-category.
+Why It Matters: Identifies loss-making products to reprice, discount less, or discontinue.-->
 
 ### Analytical Approach
 
-[Describe how you approached the analysis. Were you exploring patterns? Testing a hypothesis? Building and validating a pipeline? Be honest about your method - exploratory work is valid, just call it that.]
+This was exploratory analysis, not hypothesis testing.
+
+I started with 10 business questions from the brief, then worked in three stages:
+
+1. Excel / Power Query - Clean and explore: Inspected 51,325 records, removed 54 exact duplicates, retained 79 records with missing customer names to preserve sales, corrected data types, and used Pivot Tables for first totals.
+
+2. SQL - Aggregate and rank: Imported the cleaned data and queried top products, top customers, region/market revenue, category profit, negative-profit orders, ship mode usage, and monthly trend.
+
+3. Power BI - Visualize and validate: Built a 3-page dashboard (Executive Overview, Sales Analysis, Products & Customer Insight) with Region, Year, and Category slicers to check that SQL totals matched visual totals: $12.64M sales, $1.47M profit, 14% average discount.
+
+Patterns that emerged during exploration, such as Furniture's low profit despite high sales and the July sales dip, were then investigated by sub-category, discount, and shipping cost.
 
 ### Key Metrics Defined
 
 | Metric | Plain-Language Definition | Why It Matters |
-|--------|--------------------------|----------------|
-| `[Metric 1]` | [What it measures, in one sentence] | [What decision or question it answers] |
-| `[Metric 2]` | [What it measures, in one sentence] | [What decision or question it answers] |
-| `[Metric 3]` | [What it measures, in one sentence] | [What decision or question it answers] |
+| --- | --- | --- |
+| Total Sales | Sum of sales across all 51,271 cleaned records, $12,635,222.00 | Shows overall revenue scale |
+| Total Profit | Sum of profit across all records, $1,467,497.61 | Shows what the business actually earned |
+| Profit Margin | Total profit divided by total sales, about 11.6% | Compares profitability fairly across categories |
+| Average Discount | Average discount across all records, 14% | Checks if discounting is causing profit loss |
+| Total Orders | Count of distinct order IDs, about 25K unique orders | Avoids overcounting multi-product orders |
 
 ### Methods Used
 
-- [e.g., Descriptive statistics - distribution, central tendency, outlier detection]
-- [e.g., Trend analysis across [time period]]
-- [e.g., Segmentation / group comparison by [dimension]]
-- [e.g., Correlation analysis between [variable A] and [variable B]]
-- [e.g., SQL window functions for [specific aggregation]]
-- [e.g., Custom aggregation or transformation logic in [tool]]
+- Descriptive aggregation: Totals, averages, and counts for sales, profit, and discount
+- Ranking analysis: Top 5 and top 10 products and customers, and top loss-making products
+- Trend analysis: Monthly sales trend to identify the July dip and November to December peak
+- Segmentation: Group comparison by region, market, segment, category, and sub-category
+- Loss analysis: Filtering orders with negative profit by product, discount, and shipping cost
 
 ---
 
 ## 9. Key Insights
 
-<!--
-  Findings + implications. Not just what happened - what it means.
+ 1. Profit is concentrated in Technology, not spread evenly.
+The business made $12.64M in sales and $1.47M in profit, about 11.6% margin. Technology is the most profitable category, led by Copiers, Phones, and Storage. Labels and Fasteners contribute almost nothing. This means growth should come from protecting Technology, not pushing every category equally.
 
-  WHAT GOOD LOOKS LIKE:
-  ✅ "Return rates, not sales volume, explain Region A's underperformance.
-      Region A's return rate on home goods was 34% - more than double the
-      company average. Revenue was not lost at the point of sale; it was
-      lost post-sale through refunds. This points to a fulfilment or
-      product quality issue specific to that region, not a demand problem."
+2. Furniture sells, but discounts and shipping erase the profit.
+Furniture has high sales but the lowest profit, especially Tables and Bookcases. The problem is not demand, it is pricing: high discounts plus high shipping costs. Selling more Furniture at current discounts will grow revenue without growing profit.
 
-  WHAT TO AVOID:
-  ❌ "Region A had lower revenue than other regions in Q4."
-     (That's an observation. It describes what happened.
-      An insight says what it means and where to look next.)
+3. APAC, Central, and South drive revenue. Canada and Caribbean lag.
+APAC is the highest-revenue market, followed by EU and US. By region, Central and South are strongest, while Canada and Caribbean underperform. This points to where stock, marketing, and faster delivery will have the highest return.
 
-  Aim for 3–6 insights. Quality over quantity.
--->
+4. Consumer customers carry the business.
+Consumer segment is 52% of sales, Corporate is 30%, and Home Office is only 18%. A drop in Consumer demand would hurt total sales far more than a drop in Home Office.
 
-**Insight 1: [Short descriptive headline]**
-[What you found + what it suggests. One short paragraph.]
+5. A few products and customers matter disproportionately.
+Canon imageCLASS and smart phones from Motorola and Cisco drive much of the product profit. Tamara Chand is the top customer at over $30K, followed by Christopher Conant and Raymond Buch. Losing a top customer or stocking out of a top product is a material risk.
 
-**Insight 2: [Short descriptive headline]**
-[What you found + what it suggests.]
+6. Sales are seasonal, with a July dip and a year-end peak.
+Sales start low in January, dip to about $0.66M in July, then rise to over $1.0M in November to December. Inventory and marketing need to be planned before October, not during the peak.
 
-**Insight 3: [Short descriptive headline]**
-[What you found + what it suggests.]
-
-**Insight 4 (if applicable): [Short descriptive headline]**
-[What you found + what it suggests.]
+7. Customers choose cheap delivery over fast delivery.
+Standard Class is used in about 60% of orders. First Class and Same Day are least used. Speed is not the main buying driver, price is.
 
 ---
 
 ## 10. Recommendations
 
-<!--
-  Action-oriented. Addressed to a real audience.
-  Tied explicitly to the insight that supports each one.
+*Priority: High*
+Recommendation: Reduce discounts and review shipping costs on Furniture, starting with Tables and Bookcases. Set a maximum discount limit and test higher prices before running promotions.
+Based On: Insight 2 - Furniture has high sales but low profit due to discounts and shipping
+Owner: Pricing / Sales team
 
-  WHAT GOOD LOOKS LIKE:
-  Priority: High
-  Recommendation: "Conduct a fulfilment audit for home goods deliveries
-                   in Region A - specifically investigating whether returns
-                   correlate with a particular warehouse, carrier, or SKU batch."
-  Based On: Insight 1 - return rate anomaly in Region A
-  Owner: Operations / Supply Chain team
+Priority: High
+Recommendation: Protect Technology stock, especially Copiers and Phones, in APAC, Central, and South. Prioritize inventory and targeted Consumer promotions in those regions first.
+Based On: Insight 1 and Insight 3 - Technology drives profit and APAC, Central, and South drive revenue
+Owner: Inventory / Marketing team
 
-  WHAT TO AVOID:
-  ❌ "Improve the return rate."
-     (Not actionable. Doesn't say who, how, or where to start.)
-  ❌ "Further analysis is needed."
-     (This is a placeholder, not a recommendation.)
--->
+Priority: Medium
+Recommendation: Plan inventory and marketing in October for the November to December peak, and run a mid-year promotion to reduce the July dip.
+Based On: Insight 6 - Sales dip to about $0.66M in July and peak above $1.0M at year-end
+Owner: Marketing / Operations team
 
-| Priority | Recommendation | Based On | Suggested Owner |
-|----------|---------------|----------|-----------------|
-| High | [Specific, actionable step] | [Insight it comes from] | [Who should act] |
-| Medium | [Specific, actionable step] | [Insight it comes from] | [Who should act] |
-| Low | [Exploratory or longer-term suggestion] | [Insight it comes from] | [Who should act] |
+Priority: Medium
+Give loyalty offers and priority service to top customers such as Tamara Chand, Christopher Conant, and Raymond Buch, and monitor stock for top products such as Canon imageCLASS.
+Based On: Insight 5 - Profit is concentrated in a few products and customers
+Owner: Customer Success / Sales team
 
----
+Priority: Low
+Recommendation: Keep Standard Class as the default shipping option and investigate Canada, Caribbean, and Home Office before increasing spend there.
+Based On: Insight 7 and Insight 3 - About 60% of orders use Standard Class, and Canada and Caribbean underperform
+Owner: Operations / Regional Sales team
+
+
 
 ## 11. Assumptions & Limitations
 
-<!--
-  WHAT GOOD LOOKS LIKE:
-  Assumption: "Transaction records were assumed to be complete for all five regions.
-               No validation was performed against source system record counts."
-  Limitation: "The analysis cannot distinguish between returns initiated by
-               the customer vs. returns initiated by the business (e.g., recalls).
-               If business-initiated returns are concentrated in Region A, the
-               return rate finding may reflect a policy decision, not a quality issue."
-
-  WHAT TO AVOID:
-  ❌ Leaving this section blank or writing "None known."
-     Every project has limitations. Documenting them is a sign of
-     analytical maturity - not a confession of failure.
--->
 
 ### Assumptions
-- [What did you treat as true without being able to verify?]
-- [What simplifications did you make for scope or feasibility?]
-- [What domain rules or definitions did you accept as given?]
+- The 51,271 cleaned records are complete and accurate after removing 54 exact duplicates. No validation was performed against source system record counts, so missing transactions from any region or market would not be detected.
+
+- Sales and profit values in the dataset are correct as provided. Unit price and product cost were not in the dataset, so sales and profit could not be recalculated from quantity.
 
 ### Limitations
-- [What gaps exist in the data?]
-- [What analysis was out of scope but could affect interpretation?]
-- [What would a more rigorous version of this project include?]
-- [Are there known biases in the data source or collection method?]
+- 79 records have missing customer names. I retained them to preserve sales and profit totals, but customer-level rankings, including top customers, may be understated if those records belong to existing customers.
 
-> *The goal here is pre-emptive Q&A. What would a thoughtful skeptic push back on? Document the answer here, before they ask.*
+- This is a single flat table with no customer ID, returns data, or marketing spend. I cannot distinguish repeat customers with the same name, analyse returns or refunds, or calculate customer acquisition cost or true net profit after marketing.
 
----
+- The analysis is descriptive and exploratory. It shows that Furniture profit is low alongside high discounts and shipping costs, but it does not prove causation. A pricing test would be needed to confirm that reducing discounts increases profit without reducing sales volume.
 
 ## 12. Future Enhancements
 
-<!--
-  WHAT GOOD LOOKS LIKE:
-  ✅ "Automate the monthly data pull from the POS export folder using
-      a scheduled Python script, replacing the current manual process."
-  ✅ "Expand the return rate analysis to include carrier-level data,
-      which was unavailable in this dataset but exists in the logistics system."
+- Automate the cleaning steps in Power Query or Python so duplicate checks, missing customer name flags, and data type corrections run the same way on each new monthly export, replacing manual Excel filtering.
 
-  WHAT TO AVOID:
-  ❌ "Add a machine learning model."
-     (Vague, and disconnected from the actual findings of this project.)
-  ❌ Listing aspirational features that don't follow logically from the work.
--->
+- Add returns and refund data, which was unavailable in this dataset, to calculate true net sales and profit by category. This is especially important for Furniture, where returns could make profitability worse than reported.
 
-- [ ] [Enhancement 1 - specific and traceable to a real gap in this project]
-- [ ] [Enhancement 2]
-- [ ] [Enhancement 3]
-- [ ] [Enhancement 4]
+- Build a discount threshold analysis for Tables and Bookcases to find the discount level where profit turns negative, then test a discount cap in one region before applying it everywhere.
+
+- Add customer ID and order history to move from top customer ranking to repeat purchase and retention analysis, and to resolve the 79 records with missing customer names.
+
+- Create a monthly forecast using the seasonal pattern found in this analysis to plan stock for the July dip and November to December peak.
 
 ---
 
 ## 13. Deliverables
 
 | Deliverable | Description | Location |
-|-------------|-------------|----------|
-| [Name] | [What it contains] | [`/path/to/file`] |
-| [Name] | [What it contains] | [`/path/to/file`] |
-| [Name] | [What it contains] | [`/path/to/file`] |
+| --- | --- | --- |
+| Cleaned Dataset | 51,271 records after removing 54 duplicates, with corrected data types | data/sales_cleaned.xlsx |
+| Excel Analysis | Pivot Tables and charts for sales by region, profit by category, sales by segment, and monthly trend | excel/sales_analysis.xlsx |
+| SQL Queries | Queries for top products, top customers, region and market revenue, negative profit orders, and ship mode analysis | sql/sales_queries.sql |
+| Power BI Dashboard | 3-page dashboard: Executive Overview, Sales Analysis, and Products & Customer Insight | powerbi/sales_dashboard.pbix |
+| Project Documentation | Business problem, cleaning log, findings, recommendations, and limitations | README.md |
 
 ---
 
 ## 14. Author
 
-**[Your Name]**
-[Your role or title - current or target]
+*Sylvanus Akong*
+Data Analyst | Excel, SQL, Power BI
 
-- 🔗 [LinkedIn URL]
-- 💼 [Portfolio or GitHub profile URL]
-- 📧 [Email - optional]
+- 🔗 https://www.linkedin.com/in/sylvanus-akong-7b735a296/
+- 💼 https://sylvanus-analytics.my.canva.site/sylvanus-analytics-portfolio
+- 📧 akongsylvanus@gmail.com
 
 ---
 
-*Last updated: [Month YYYY]*
-*If this template helped you, consider starring the repository.*
+Last updated: December 2026
