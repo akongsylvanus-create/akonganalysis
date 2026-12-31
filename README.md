@@ -285,7 +285,7 @@ Patterns that emerged during exploration, such as Furniture's low profit despite
 ---
 
 ## 9. Key Insights
-
+<!--
  1. Profit is concentrated in Technology, not spread evenly.
 The business made $12.64M in sales and $1.47M in profit, about 11.6% margin. Technology is the most profitable category, led by Copiers, Phones, and Storage. Labels and Fasteners contribute almost nothing. This means growth should come from protecting Technology, not pushing every category equally.
 
@@ -306,7 +306,7 @@ Sales start low in January, dip to about $0.66M in July, then rise to over $1.0M
 
 7. Customers choose cheap delivery over fast delivery.
 Standard Class is used in about 60% of orders. First Class and Same Day are least used. Speed is not the main buying driver, price is.
-
+-->
 ---
 
 ## 10. Recommendations
