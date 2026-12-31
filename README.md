@@ -220,10 +220,10 @@ erDiagram
         decimal shipping_cost
         int year
     }
-```
-
+    ```
+    ---
 ## 8. Analysis & Metrics
-
+<!--
  I measured performance at order-line level, then aggregated by region, market, segment, category, sub-category, product, customer, and month.
 
 ### Metric: Total Sales
@@ -280,7 +280,7 @@ Patterns that emerged during exploration, such as Furniture's low profit despite
 - Ranking analysis: Top 5 and top 10 products and customers, and top loss-making products
 - Trend analysis: Monthly sales trend to identify the July dip and November to December peak
 - Segmentation: Group comparison by region, market, segment, category, and sub-category
-- Loss analysis: Filtering orders with negative profit by product, discount, and shipping cost
+- Loss analysis: Filtering orders with negative profit by product, discount, and shipping cost.
 
 ---
 
