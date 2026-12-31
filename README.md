@@ -219,7 +219,6 @@ erDiagram
         decimal shipping_cost
         int year
     }
-```
 
 
 ## 8. Analysis & Metrics
